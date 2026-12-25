@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "languages": ["en-IN", "te-IN", "hi-IN", "ta-IN", "kn-IN", "ml-IN"],
+  "thresholds": {
+    "execute": 0.72,
+    "confirm": 0.48,
+    "refuse": 0.45
+  },
+  "slotTypes": [
+    "TASK_TITLE",
+    "PERSON_NAME",
+    "DATE",
+    "TIME",
+    "HEALTH_TOPIC"
+  ],
+  "bioTags": [
+    "O",
+    "B-TASK_TITLE",
+    "I-TASK_TITLE",
+    "B-PERSON_NAME",
+    "I-PERSON_NAME",
+    "B-DATE",
+    "I-DATE",
+    "B-TIME",
+    "I-TIME",
+    "B-HEALTH_TOPIC",
+    "I-HEALTH_TOPIC"
+  ],
+  "actionIntents": {
+    "ADD_TASK": {
+      "tool": "AddTask",
+      "requiredSlots": ["TASK_TITLE"],
+      "optionalSlots": ["PERSON_NAME", "DATE", "HEALTH_TOPIC"]
+    },
+    "COMPLETE_TASK": {
+      "tool": "CompleteTask",
+      "requiredSlots": ["TASK_TITLE"],
+      "optionalSlots": ["PERSON_NAME"]
+    },
+    "SET_REMINDER": {
+      "tool": "SetReminder",
+      "requiredSlots": ["TASK_TITLE", "TIME"],
+      "optionalSlots": ["PERSON_NAME", "DATE"]
+    },
+    "OPEN_CHECKLIST_ANC": {
+      "tool": "OpenPrecautionChecklist",
+      "category": "ANC",
+      "requiredSlots": [],
+      "optionalSlots": ["HEALTH_TOPIC"]
+    },
+    "OPEN_CHECKLIST_IMM": {
+      "tool": "OpenPrecautionChecklist",
+      "category": "Immunization",
+      "requiredSlots": [],
+      "optionalSlots": ["HEALTH_TOPIC"]
+    },
+    "OPEN_CHECKLIST_HBNC": {
+      "tool": "OpenPrecautionChecklist",
+      "category": "Newborn",
+      "requiredSlots": [],
+      "optionalSlots": ["HEALTH_TOPIC"]
+    },
+    "OPEN_CHECKLIST_ORS": {
+      "tool": "OpenPrecautionChecklist",
+      "category": "Diarrhoea",
+      "requiredSlots": [],
+      "optionalSlots": ["HEALTH_TOPIC"]
+    },
+    "NAV_HOME": {
+      "tool": "Navigate",
+      "screen": "Home",
+      "requiredSlots": [],
+      "optionalSlots": []
+    },
+    "NAV_TASKS": {
+      "tool": "Navigate",
+      "screen": "Tasks",
+      "requiredSlots": [],
+      "optionalSlots": []
+    },
+    "NAV_CALENDAR": {
+      "tool": "Navigate",
+      "screen": "Calendar",
+      "requiredSlots": [],
+      "optionalSlots": []
+    },
+    "OPEN_LANGUAGE": {
+      "tool": "OpenLanguageSetup",
+      "requiredSlots": [],
+      "optionalSlots": []
+    },
+    "OPEN_DAILY_REPORT": {
+      "tool": "OpenDailyReport",
+      "requiredSlots": [],
+      "optionalSlots": ["DATE"]
+    },
+    "OPEN_BENEFICIARIES": {
+      "tool": "OpenBeneficiaries",
+      "requiredSlots": [],
+      "optionalSlots": ["PERSON_NAME"]
+    },
+    "OPEN_CAMPS": {
+      "tool": "OpenCamps",
+      "requiredSlots": [],
+      "optionalSlots": ["DATE"]
+    },
+    "OPEN_PROFILE": {
+      "tool": "OpenProfile",
+      "requiredSlots": [],
+      "optionalSlots": []
+    },
+    "CALL_ANM": {
+      "tool": "CallAnm",
+      "requiredSlots": [],
+      "optionalSlots": []
+    },
+    "OPEN_REFERRAL_SLIP": {
+      "tool": "OpenReferralSlip",
+      "requiredSlots": [],
+      "optionalSlots": ["PERSON_NAME", "HEALTH_TOPIC"]
+    }
+  },
+  "refusalIntents": {
+    "REFUSE_MEDICAL_ADVICE": {
+      "reason": "MEDICAL_ADVICE",
+      "description": "Requests for diagnosis, prescriptions, antibiotic/drug dosages, or treatment plans outside ASHA scope."
+    },
+    "REFUSE_UNRELATED": {
+      "reason": "UNRELATED",
+      "description": "General knowledge, entertainment, weather, shopping, sports, or chit-chat outside ASHA workflows."
+    }
+  }
+}

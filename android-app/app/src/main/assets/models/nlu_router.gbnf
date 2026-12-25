@@ -1,0 +1,4 @@
+root ::= "{" ws "\"intent\"" ws ":" ws intent ws "," ws "\"task_title\"" ws ":" ws string ws "," ws "\"person_name\"" ws ":" ws string ws "," ws "\"date\"" ws ":" ws string ws "," ws "\"time\"" ws ":" ws string ws "," ws "\"health_topic\"" ws ":" ws string ws "}"
+intent ::= "\"ADD_TASK\"" | "\"COMPLETE_TASK\"" | "\"SET_REMINDER\"" | "\"OPEN_CHECKLIST_ANC\"" | "\"OPEN_CHECKLIST_IMM\"" | "\"OPEN_CHECKLIST_HBNC\"" | "\"OPEN_CHECKLIST_ORS\"" | "\"NAV_HOME\"" | "\"NAV_TASKS\"" | "\"NAV_CALENDAR\"" | "\"OPEN_LANGUAGE\"" | "\"OPEN_DAILY_REPORT\"" | "\"OPEN_BENEFICIARIES\"" | "\"OPEN_CAMPS\"" | "\"OPEN_PROFILE\"" | "\"CALL_ANM\"" | "\"OPEN_REFERRAL_SLIP\"" | "\"REFUSE_MEDICAL_ADVICE\"" | "\"REFUSE_UNRELATED\""
+string ::= "\"" ([^"\\] | "\\" .)* "\""
+ws ::= [ \t\n]*
