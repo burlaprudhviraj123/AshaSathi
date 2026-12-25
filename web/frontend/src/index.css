@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-subtle: #f0efe9;
+  --text: #20231f;
+  --muted: #5c615a;
+  --border: #e2e1da;
+  --accent: #1f6f68;
+  --accent-hover: #185852;
+  --accent-soft: #e6f2f0;
+  --accent-text: #ffffff;
+
+  /* Status tokens (WCAG AA compliant) */
+  --status-urgent-bg: #fdecec;
+  --status-urgent-text: #9e1c1c;
+  --status-urgent-border: #f5c2c0;
+  --status-due-bg: #fff4dd;
+  --status-due-text: #854d0e;
+  --status-due-border: #f3d69c;
+  --status-done-bg: #e7f4ec;
+  --status-done-text: #165e3b;
+  --status-done-border: #b8dfc6;
+
+  --shadow-soft: 0 1px 2px rgba(32, 35, 31, 0.04), 0 4px 12px rgba(32, 35, 31, 0.03);
+  --shadow-elevated: 0 6px 20px rgba(32, 35, 31, 0.08);
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-input-pill: 20px;
+}
+
+[data-theme='dark'],
+.dark {
+  --bg: #191c1b;
+  --surface: #222625;
+  --surface-subtle: #2a2f2d;
+  --text: #ecede8;
+  --muted: #a3a9a2;
+  --border: #353b39;
+  --accent: #63b7ad;
+  --accent-hover: #7ec7be;
+  --accent-soft: #1f3532;
+  --accent-text: #112320;
+
+  --status-urgent-bg: #3b2020;
+  --status-urgent-text: #f7a49f;
+  --status-urgent-border: #633331;
+  --status-due-bg: #382c18;
+  --status-due-text: #f5cf7f;
+  --status-due-border: #5e4822;
+  --status-done-bg: #1b3126;
+  --status-done-text: #8dd9b1;
+  --status-done-border: #2c523e;
+
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family:
+      'Noto Sans',
+      'Noto Sans Telugu',
+      'Noto Sans Devanagari',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out;
+  }
+
+  h1,
+  h2,
+  .font-serif-title {
+    font-family: 'Noto Serif', 'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', Georgia, serif;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    border-radius: var(--radius-control);
+    min-height: 48px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text);
+  }
+}
+
+@layer utilities {
+  .surface-card {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .assistant-input {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input-pill);
+  }
+
+  .status-urgent {
+    background-color: var(--status-urgent-bg);
+    color: var(--status-urgent-text);
+    border: 1px solid var(--status-urgent-border);
+  }
+
+  .status-due {
+    background-color: var(--status-due-bg);
+    color: var(--status-due-text);
+    border: 1px solid var(--status-due-border);
+  }
+
+  .status-done {
+    background-color: var(--status-done-bg);
+    color: var(--status-done-text);
+    border: 1px solid var(--status-done-border);
+  }
+
+  .card-modern {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    transition:
+      border-color 180ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+
+  .card-modern:hover {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .text-gradient {
+    color: var(--accent);
+  }
+
+  .dot-pulse {
+    animation: dotPulse 2.4s ease-in-out infinite;
+  }
+}
+
+/* Harmonize existing Tailwind surface/text classes with Light/Dark CSS tokens */
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/95 {
+  background-color: var(--surface) !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/80,
+.dark .bg-slate-100,
+.dark .bg-slate-100\/80,
+.dark .bg-slate-100\/90 {
+  background-color: var(--surface-subtle) !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-navy-900,
+.dark .text-navy-800 {
+  color: var(--text) !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: var(--muted) !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/70,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/90,
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border) !important;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/80:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #2e3432 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
