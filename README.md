@@ -122,7 +122,40 @@ NeMo FP32 (.nemo)
 
 ---
 
-## 5. Quick Start & Build Instructions
+## 5. Fine-Tuned On-Device SLM & Constrained Tool Routing
+
+Instead of calling a cloud LLM or relying on brittle keyword rules, the floating voice agent routes natural English, Telugu, and Tenglish commands using a **custom fine-tuned Small Language Model (SLM)** running locally on the phone's GPU via **Vulkan**.
+
+### Model & Quantization Pipeline
+
+```text
+Base model: Gemma3ForCausalLM (18 layers, hidden_size=640, vocab_size=262,144)
+  ↓  Fine-tuned LoRA adapter on multilingual ASHA tool-routing dataset (v2)
+  ↓  Merged Hugging Face checkpoint (slm_merged_v2; trimmed out-of-range added token >= 262,144)
+  ↓  llama.cpp convert_hf_to_gguf.py (commit c84e6d6db / tag b9018) → nlu_slm_f16.gguf
+  ↓  llama-quantize Q4_K_M → nlu_slm_q4.gguf (241.4 MB)
+```
+
+- **Strict GBNF Grammar (`nlu_router.gbnf`):** Forces the model at `temperature = 0` to emit **only** a single valid JSON object matching the exact schema — zero hallucinated intents or malformed JSON:
+  ```json
+  {"intent": "SET_REMINDER", "task_title": "లక్ష్మిని కలవాలి", "person_name": "లక్ష్మి", "date": "రేపు", "time": "", "health_topic": ""}
+  ```
+- **No LLM Date Math:** The prompt instructs the model to copy natural date phrases verbatim (*"tomorrow"*, *"ellundi"*, *"రేపు"*). Deterministic Kotlin parsers (`DateExpressions.kt` and `PregnancyRegistration.kt`) resolve dates safely.
+- **19 Intents & 5 Slot Types (`nlu_schema.json`):**
+  - **17 action intents:** `ADD_TASK`, `COMPLETE_TASK`, `SET_REMINDER`, `OPEN_CHECKLIST_ANC`, `OPEN_CHECKLIST_IMM`, `OPEN_CHECKLIST_HBNC`, `OPEN_CHECKLIST_ORS`, `NAV_HOME`, `NAV_TASKS`, `NAV_CALENDAR`, `OPEN_LANGUAGE`, `OPEN_DAILY_REPORT`, `OPEN_BENEFICIARIES`, `OPEN_CAMPS`, `OPEN_PROFILE`, `CALL_ANM`, `OPEN_REFERRAL_SLIP`
+  - **2 refusal intents:** `REFUSE_MEDICAL_ADVICE` (blocks ungrounded diagnosis/dosage requests), `REFUSE_UNRELATED` (blocks weather/chit-chat/negated commands)
+  - **5 slots:** `TASK_TITLE`, `PERSON_NAME`, `DATE`, `TIME`, `HEALTH_TOPIC`
+  - **Safety thresholds:** `execute: 0.72`, `confirm: 0.48`, `refuse: 0.45`
+- **Vulkan GPU Acceleration & KV Prefix Caching:**
+  - Loaded via a stripped C++ JNI bridge (`libasha_slm_jni.so`, `43 KB`) over `llama.cpp` + `libggml-vulkan.so` (`gpu_layers = 99`, system prompt cached as `268` KV-prefix tokens).
+  - **Measured on-device (Samsung Galaxy S23 FE, `SM_S711B`):**
+    - One-time model load: `~9.6 s`
+    - Telugu voice command decode: `~2.2 s` (`SET_REMINDER` with slot extraction)
+- **Known Edge Cases for Future v3 LoRA Batch:** Short ambiguous utterances like `"open profiles"` (plural) can occasionally route to `OPEN_BENEFICIARIES` instead of `OPEN_PROFILE`, and will be fixed with additional training examples in v3.
+
+---
+
+## 6. Quick Start & Build Instructions
 
 ### Android App (`android-app/`)
 
@@ -182,7 +215,7 @@ uvicorn server_project.asgi:application --host 0.0.0.0 --port 8000
 
 ---
 
-## 6. Repository Structure
+## 7. Repository Structure
 
 ```text
 AshaSathi/
