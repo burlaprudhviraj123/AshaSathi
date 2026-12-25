@@ -1,0 +1,52 @@
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.iml
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+*.sqlite3
+mcp-server/data/
+
+# Node / Web
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Android / Gradle
+android-app/.gradle/
+android-app/.kotlin/
+android-app/.idea/
+android-app/local.properties
+android-app/build/
+android-app/app/build/
+android-app/gradle/gradle-daemon-jvm.properties
+
+# Large ML Models & Native Binaries (exceed GitHub 100 MB limit)
+*.gguf
+*.onnx
+!android-app/app/src/main/assets/voice-packs/en-IN/model.int8.onnx
+android-app/app/src/main/jniLibs/**/*.so
+
+# Build & Temp Artifacts
+*.apk
+*.aab
+*.zip
+*.log
+*.tmp
+.railway/
